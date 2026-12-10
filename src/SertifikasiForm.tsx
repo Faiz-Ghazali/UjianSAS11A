@@ -194,7 +194,7 @@ export default function SertifikasiForm() {
               <dd className="inline">{submittedData.umur}</dd>
             </div>
             <div>
-              <dt className="inline font-medium">Bidang Sertifikasi: </dt>
+              <dt className="inline font-medium">Bidang: </dt>
               <dd className="inline">{submittedData.bidangSertifikasi}</dd>
             </div>
             <div>
