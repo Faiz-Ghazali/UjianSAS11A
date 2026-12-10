@@ -1,12 +1,11 @@
 import {useState} from 'react';
-import {useForm, useWatch} from 'react-hook-form';
+import {useForm} from 'react-hook-form';
 import {zodResolver} from '@hookform/resolvers/zod';
 import sertifikasiSchema, {type SertifikasiFormData} from './sertifikasiSchema';
 export default function SertifikasiForm() {
     const [submittedData, setSubmittedData] = useState<SertifikasiFormData | null>(null);
     const {
     register,
-    control,
     handleSubmit,
     formState: { errors, isValid },
   } = useForm<SertifikasiFormData>({
@@ -18,16 +17,16 @@ export default function SertifikasiForm() {
     console.log("Data Submitted:", data);
     setSubmittedData(data);
   }
-    const bidangSertifikasi = useWatch({ control, name: "bidangSertifikasi" }); 
     return (
     <div className="mx-auto w-full max-w-md rounded-xl border border-gray-200 bg-card p-4 text-left shadow-md">
       <h2 className="mb-3 text-lg font-semibold">Form Pendaftaran</h2>
 
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-3">
         <div className="space-y-1">
-          <label className="block text-sm font-medium">Nama Lengkap:</label>
+          <label htmlFor="nama" className="block text-sm font-medium">Nama Lengkap:</label>
           <input
             {...register("nama")}
+            id="nama"
             type="text"
             className="w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Masukkan nama"
@@ -38,9 +37,10 @@ export default function SertifikasiForm() {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-sm font-medium">NIS:</label>
+          <label htmlFor="nis" className="block text-sm font-medium">NIS:</label>
           <input
             {...register("NIS", { valueAsNumber: true })}
+            id="nis"
             type="number"
             className="w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Masukkan NIS"
@@ -51,10 +51,11 @@ export default function SertifikasiForm() {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-sm font-medium">Umur:</label>
+          <label htmlFor="umur" className="block text-sm font-medium">Umur:</label>
           <input
             type="number"
             {...register("umur", { valueAsNumber: true })}
+            id="umur"
             className="w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="Masukkan umur"
           />
@@ -63,15 +64,25 @@ export default function SertifikasiForm() {
           )}
         </div>
         <div className="space-y-1">
-            <label className="block text-sm font-medium">Jenis Kelamin:</label>
-            <select
-              {...register("jenisKelamin")}
-              className="w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            >
-              <option value=""> -- Pilih Jenis Kelamin --</option>
-              <option value="Laki-laki">Laki-laki</option>
-              <option value="Perempuan">Perempuan</option>
-            </select>
+            <p className="block text-sm font-medium">Jenis Kelamin:</p>
+            <div className="flex flex-wrap gap-4 pt-1">
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  {...register("jenisKelamin")}
+                  type="radio"
+                  value="Laki-laki"
+                />
+                Laki-laki
+              </label>
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  {...register("jenisKelamin")}
+                  type="radio"
+                  value="Perempuan"
+                />
+                Perempuan
+              </label>
+            </div>
             {errors.jenisKelamin && (
               <p className="text-sm text-red-600">
                 {errors.jenisKelamin.message}
@@ -80,15 +91,16 @@ export default function SertifikasiForm() {
           </div>
 
         <div className="space-y-1">
-          <label className="block text-sm font-medium">Bidang Sertifikasi:</label>
+          <label htmlFor="bidang-sertifikasi" className="block text-sm font-medium">Bidang Sertifikasi:</label>
           <select
             {...register("bidangSertifikasi")}
+            id="bidang-sertifikasi"
             className="w-full rounded-md border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             <option value=""> -- Pilih Bidang Ujian --</option>
-            <option value="frontend">FrontEnd Web Engineering</option>
-            <option value="backend">BackEnd API Engineering</option>
-            <option value="ui/ux">UI/UX Product Design</option>
+            <option value="FrontEnd Web Engineering">FrontEnd Web Engineering</option>
+            <option value="BackEnd API Engineering">BackEnd API Engineering</option>
+            <option value="UI/UX Product Design">UI/UX Product Design</option>
           </select>
           {errors.bidangSertifikasi && (
             <p className="text-sm text-red-600">
@@ -98,10 +110,10 @@ export default function SertifikasiForm() {
         </div>
 
         <div className="space-y-1">
-          <label className="block text-sm font-black">Tools yang Dikuasai:</label>
+          <p className="block text-sm font-medium">Tools yang Dikuasai:</p>
           <div className="flex flex-wrap gap-4 pt-1">
             <label className="flex items-center gap-2 text-sm">
-              <input {...register("tools")} type="checkbox" value="vscode" />
+              <input {...register("tools")} id="tool-vscode" type="checkbox" value="vscode" />
               VS Code
             </label>
             <label className="flex items-center gap-2 text-sm">
@@ -149,7 +161,6 @@ export default function SertifikasiForm() {
             : "✕ Belum siap dikirim karena ada inputan yang belum valid"}
         </p>
 
-        {bidangSertifikasi && <p>Bidang Sertifikasi dipilih: {bidangSertifikasi}</p>}
 
         <button
           type="submit"
