@@ -1,5 +1,6 @@
 # 🚀 Starter Project — ASAS Praktek Frontend Web Development
 
+**UJIAN 10 Desember 2026**  
 **Pondok Tahfizh Plus IT Abu Dzar — Kelas XI**  
 **Teknologi:** React 19 + TypeScript + Vite + Tailwind CSS + React Hook Form + Zod
 
@@ -95,4 +96,5 @@ git push origin main
 
 ---
 
-*Selamat mengerjakan, utamakan kejujuran, kerapian kode, dan ketelitian sintaks!* 🌟
+*Selamat mengerjakan, utamakan kejujuran, kerapian kode, dan ketelitian sintaks!* 🌟  
+*UJIAN 10 Desember 2026*
