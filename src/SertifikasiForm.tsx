@@ -86,6 +86,8 @@ export default function SertifikasiForm() {
             {errors.jenisKelamin && (
               <p className="text-sm text-red-600">
                 {errors.jenisKelamin.message}
+
+                
               </p>
             )}
           </div>
