@@ -177,7 +177,7 @@ export default function SertifikasiForm() {
           aria-live="polite"
         >
           <h3 className="mb-2 font-semibold text-green-800">
-            Pendaftaran Berhasil
+            Pendaftaran berhasil Didaftarkan!
           </h3>
           <dl className="space-y-1 text-sm text-gray-700">
             <div>
